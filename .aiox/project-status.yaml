@@ -1,11 +1,13 @@
 status:
-  branch: null
+  branch: main
   modifiedFiles: []
-  recentCommits: []
+  modifiedFilesTotalCount: 0
+  recentCommits:
+    - Initial site
   currentEpic: null
   currentStory: null
-  lastUpdate: '2026-06-06T20:39:15.995Z'
-  isGitRepo: false
-timestamp: 1780778355996
+  lastUpdate: '2026-06-06T20:47:18.644Z'
+  isGitRepo: true
+timestamp: 1780778838648
 ttl: 60
-gitFingerprint: null
+gitFingerprint: 1780778626677.4014:1780778626590.4978
