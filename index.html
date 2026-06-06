@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Moda Quente — Há 30 anos proporcionando moda de qualidade em Reriutaba e Guaraciaba. Moda Feminina exclusiva." />
+  <meta property="og:title" content="Moda Quente | Moda Feminina" />
+  <meta property="og:image" content="img/post5.jpg" />
+  <title>Moda Quente | Moda Feminina</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ══════════════════════════════════════════════
+       DESIGN TOKENS — PALETA SANTANDER
+    ══════════════════════════════════════════════ */
+    :root {
+      --red:        #EC0000;
+      --red-dark:   #CC0000;
+      --red-deeper: #A30000;
+      --red-light:  #FF3333;
+      --red-10:     rgba(236,0,0,.10);
+      --red-20:     rgba(236,0,0,.20);
+      --red-30:     rgba(236,0,0,.30);
+
+      --black:      #1A1A1A;
+      --gray-dark:  #333333;
+      --gray-mid:   #666666;
+      --gray-soft:  #999999;
+      --gray-light: #F0F0F0;
+      --gray-100:   #F7F7F7;
+      --border:     #E8E8E8;
+      --white:      #FFFFFF;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+
+      --r-sm:   4px;
+      --r-md:   10px;
+      --r-lg:   18px;
+      --r-xl:   28px;
+      --r-full: 999px;
+
+      --dur:  260ms;
+      --ease: cubic-bezier(.4,0,.2,1);
+
+      --sh-sm: 0 1px 4px rgba(0,0,0,.07);
+      --sh-md: 0 4px 20px rgba(0,0,0,.09);
+      --sh-lg: 0 12px 48px rgba(0,0,0,.13);
+      --sh-red: 0 6px 28px rgba(236,0,0,.30);
+    }
+
+    /* ══════════════════════════════════════════════
+       RESET
+    ══════════════════════════════════════════════ */
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    body{font-family:var(--font-body);font-size:15px;line-height:1.65;color:var(--black);background:var(--white);overflow-x:hidden}
+    img{display:block;max-width:100%;object-fit:cover}
+    a{text-decoration:none;color:inherit;transition:color var(--dur) var(--ease)}
+    ul{list-style:none}
+    button{cursor:pointer;font-family:inherit;border:none;background:none}
+    input,textarea{font-family:inherit}
+
+    /* ══════════════════════════════════════════════
+       LAYOUT
+    ══════════════════════════════════════════════ */
+    .wrap{width:100%;max-width:1260px;margin:0 auto;padding:0 28px}
+    .section{padding:88px 0}
+    .section--sm{padding:56px 0}
+    .section--lg{padding:112px 0}
+
+    /* ══════════════════════════════════════════════
+       TYPOGRAPHY
+    ══════════════════════════════════════════════ */
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      font-size:.7rem;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:var(--red);
+    }
+    .eyebrow::before{content:'';display:block;width:28px;height:1.5px;background:var(--red);flex-shrink:0}
+
+    .display-xl{font-family:var(--font-display);font-size:clamp(3.2rem,6vw,6rem);font-weight:600;line-height:1.04;letter-spacing:-.5px}
+    .display-lg{font-family:var(--font-display);font-size:clamp(2.4rem,4.5vw,4rem);font-weight:600;line-height:1.1}
+    .display-md{font-family:var(--font-display);font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:600;line-height:1.15}
+    .display-sm{font-family:var(--font-display);font-size:clamp(1.4rem,2.2vw,1.9rem);font-weight:600;line-height:1.2}
+
+    .lead{font-size:1.05rem;font-weight:300;line-height:1.85;color:var(--gray-mid)}
+    .label{font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+
+    /* ══════════════════════════════════════════════
+       BUTTONS
+    ══════════════════════════════════════════════ */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      height:50px;padding:0 32px;border-radius:var(--r-full);
+      font-size:.82rem;font-weight:600;letter-spacing:.3px;
+      transition:all var(--dur) var(--ease);white-space:nowrap;cursor:pointer;border:none;
+    }
+    .btn-sm{height:40px;padding:0 22px;font-size:.78rem}
+    .btn-lg{height:58px;padding:0 44px;font-size:.88rem}
+
+    .btn-red{background:var(--red);color:#fff;box-shadow:var(--sh-red)}
+    .btn-red:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 10px 36px rgba(236,0,0,.4)}
+
+    .btn-outline-black{background:transparent;color:var(--black);border:1.5px solid var(--border)}
+    .btn-outline-black:hover{border-color:var(--black);background:var(--black);color:#fff}
+
+    .btn-outline-white{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+    .btn-outline-white:hover{background:#fff;color:var(--red);border-color:#fff}
+
+    .btn-white{background:#fff;color:var(--red);box-shadow:var(--sh-md)}
+    .btn-white:hover{background:var(--gray-100);transform:translateY(-2px)}
+
+    .btn-whatsapp{background:#25D366;color:#fff;box-shadow:0 6px 24px rgba(37,211,102,.32)}
+    .btn-whatsapp:hover{background:#1ebe5a;transform:translateY(-2px);box-shadow:0 10px 32px rgba(37,211,102,.44)}
+
+    .btn-instagram{
+      background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+      color:#fff;box-shadow:0 6px 24px rgba(253,29,29,.28);
+    }
+    .btn-instagram:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(253,29,29,.4)}
+
+    /* ══════════════════════════════════════════════
+       TOPBAR
+    ══════════════════════════════════════════════ */
+    .topbar{
+      background:var(--red-dark);color:#fff;
+      padding:10px 28px;font-size:.75rem;font-weight:500;letter-spacing:.2px;
+      display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;
+    }
+    .topbar-sep{opacity:.4}
+    .topbar strong{font-weight:700}
+
+    /* ══════════════════════════════════════════════
+       HEADER
+    ══════════════════════════════════════════════ */
+    .header{
+      position:sticky;top:0;z-index:900;
+      background:#fff;border-bottom:1px solid var(--border);
+      transition:box-shadow var(--dur) var(--ease);
+    }
+    .header.scrolled{box-shadow:0 2px 24px rgba(0,0,0,.09)}
+    .nav{
+      display:grid;grid-template-columns:1fr auto 1fr;
+      align-items:center;height:70px;gap:32px;
+      max-width:1260px;margin:0 auto;padding:0 28px;
+    }
+    .nav-left{display:flex;align-items:center;gap:32px}
+    .nav-link{
+      font-size:.83rem;font-weight:500;color:var(--gray-dark);
+      position:relative;padding-bottom:2px;
+    }
+    .nav-link::after{
+      content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;
+      background:var(--red);transition:width var(--dur) var(--ease);
+    }
+    .nav-link:hover{color:var(--red)}
+    .nav-link:hover::after{width:100%}
+
+    .nav-logo{display:flex;align-items:center;gap:10px;text-align:left}
+    .nav-logo img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--red);flex-shrink:0}
+    .logo-name{font-family:var(--font-display);font-size:1.55rem;font-weight:700;letter-spacing:2px;color:var(--red);line-height:1;display:block}
+    .logo-sub{font-size:.55rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gray-soft);display:block;margin-top:3px}
+
+    .nav-right{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+    .nav-icon{
+      width:38px;height:38px;border-radius:var(--r-md);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--gray-dark);font-size:.95rem;
+      transition:all var(--dur) var(--ease);
+    }
+    .nav-icon:hover{background:var(--red-10);color:var(--red)}
+    .nav-btn{
+      height:38px;padding:0 18px;border-radius:var(--r-full);
+      background:var(--red);color:#fff;font-size:.78rem;font-weight:600;
+      display:flex;align-items:center;gap:6px;
+      transition:all var(--dur) var(--ease);
+    }
+    .nav-btn:hover{background:var(--red-dark);transform:translateY(-1px)}
+
+    .hamburger{display:none;flex-direction:column;gap:5px;width:38px;height:38px;align-items:center;justify-content:center;cursor:pointer}
+    .hamburger span{display:block;width:20px;height:1.5px;background:var(--black);transition:all var(--dur) var(--ease)}
+
+    /* ══════════════════════════════════════════════
+       MOBILE MENU
+    ══════════════════════════════════════════════ */
+    .mob-menu{
+      display:none;position:fixed;inset:0;background:#fff;z-index:9999;
+      flex-direction:column;padding:24px 28px;
+    }
+    .mob-menu.open{display:flex}
+    .mob-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+    .mob-close{width:40px;height:40px;background:var(--gray-100);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;color:var(--gray-dark)}
+    .mob-links{flex:1;display:flex;flex-direction:column;gap:4px}
+    .mob-links a{
+      font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--black);
+      padding:12px 0;border-bottom:1px solid var(--border);
+      transition:color var(--dur) var(--ease);
+    }
+    .mob-links a:hover{color:var(--red)}
+    .mob-actions{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+    .mob-actions .btn{width:100%}
+
+    /* ══════════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════════ */
+    .hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 110px);overflow:hidden}
+    .hero-left{
+      display:flex;flex-direction:column;justify-content:center;
+      padding:72px 56px 72px 0;max-width:620px;margin:0 0 0 auto;
+    }
+    .hero-eyebrow{margin-bottom:20px}
+    .hero-title{margin-bottom:22px}
+    .hero-title em{font-style:italic;font-weight:300;color:var(--red)}
+    .hero-lead{margin-bottom:36px;max-width:440px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
+    .hero-divider{width:100%;height:1px;background:var(--border);margin-bottom:36px}
+    .hero-stats{display:flex;gap:40px}
+    .stat-num{font-family:var(--font-display);font-size:2.2rem;font-weight:600;color:var(--red);line-height:1;display:block}
+    .stat-lbl{font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray-soft);display:block;margin-top:5px}
+
+    .hero-right{position:relative;overflow:hidden}
+    .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s var(--ease)}
+    .hero-right:hover img{transform:scale(1.04)}
+    .hero-right-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(236,0,0,.06) 0%,transparent 55%)}
+    .hero-card{
+      position:absolute;bottom:32px;left:32px;
+      background:#fff;border-radius:var(--r-lg);padding:16px 20px;
+      box-shadow:var(--sh-lg);display:flex;align-items:center;gap:14px;
+    }
+    .hero-card-img{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--red)}
+    .hero-card-img img{width:100%;height:100%}
+    .hero-card-title{font-weight:700;font-size:.88rem;color:var(--black);display:block}
+    .hero-card-sub{font-size:.73rem;color:var(--gray-mid)}
+    .hero-badge-tag{
+      position:absolute;top:32px;right:32px;
+      background:var(--red);color:#fff;
+      font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+      padding:7px 14px;border-radius:var(--r-full);
+    }
+
+    /* ══════════════════════════════════════════════
+       TICKER
+    ══════════════════════════════════════════════ */
+    .ticker{background:var(--black);padding:13px 0;overflow:hidden}
+    .ticker-track{display:flex;white-space:nowrap;animation:ticker 28s linear infinite}
+    .ticker-track:hover{animation-play-state:paused}
+    @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .ticker-item{
+      display:inline-flex;align-items:center;gap:14px;
+      font-size:.72rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;
+      color:rgba(255,255,255,.75);padding:0 28px;
+    }
+    .ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--red);flex-shrink:0}
+
+    /* ══════════════════════════════════════════════
+       FEATURES STRIP
+    ══════════════════════════════════════════════ */
+    .features-strip{padding:36px 0;border-bottom:1px solid var(--border)}
+    .features-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);
+      border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;
+    }
+    .feat{
+      display:flex;align-items:center;gap:14px;
+      padding:22px 24px;background:#fff;
+      border-right:1px solid var(--border);
+      transition:background var(--dur) var(--ease);
+    }
+    .feat:last-child{border-right:none}
+    .feat:hover{background:var(--gray-100)}
+    .feat-icon{
+      width:44px;height:44px;flex-shrink:0;
+      background:var(--red-10);border-radius:var(--r-md);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--red);font-size:1rem;
+    }
+    .feat-title{font-size:.84rem;font-weight:600;color:var(--black);display:block;margin-bottom:2px}
+    .feat-sub{font-size:.73rem;color:var(--gray-mid)}
+
+    /* ══════════════════════════════════════════════
+       LOJA / SHOP SECTION  ← NOVA SEÇÃO
+    ══════════════════════════════════════════════ */
+    .shop{background:var(--gray-100);padding:96px 0}
+    .shop-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;gap:20px}
+    .shop-header-left{}
+    .shop-link{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:.8rem;font-weight:600;color:var(--red);
+      transition:gap var(--dur) var(--ease);
+    }
+    .shop-link:hover{gap:12px}
+
+    /* Filtros */
+    .shop-filters{
+      display:flex;align-items:center;gap:8px;
+      margin-bottom:40px;flex-wrap:wrap;
+    }
+    .filter-btn{
+      height:36px;padding:0 18px;border-radius:var(--r-full);
+      font-size:.75rem;font-weight:600;letter-spacing:.3px;
+      border:1.5px solid var(--border);background:#fff;color:var(--gray-dark);
+      cursor:pointer;transition:all var(--dur) var(--ease);
+    }
+    .filter-btn:hover,.filter-btn.active{
+      background:var(--red);color:#fff;border-color:var(--red);
+    }
+
+    /* Product Grid */
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+    }
+    .prod-card{
+      background:#fff;border-radius:var(--r-lg);overflow:hidden;
+      box-shadow:var(--sh-sm);
+      transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+      cursor:pointer;
+    }
+    .prod-card:hover{transform:translateY(-6px);box-shadow:var(--sh-lg)}
+
+    .prod-img{position:relative;overflow:hidden;height:280px}
+    .prod-img img{width:100%;height:100%;transition:transform .5s var(--ease)}
+    .prod-card:hover .prod-img img{transform:scale(1.07)}
+
+    .prod-badge{
+      position:absolute;top:12px;left:12px;
+      background:var(--red);color:#fff;
+      font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+      padding:4px 10px;border-radius:var(--r-full);z-index:1;
+    }
+    .prod-badge.novo{background:var(--black)}
+    .prod-badge.destaque{background:var(--red-deeper)}
+
+    .prod-hover{
+      position:absolute;inset:0;
+      background:rgba(0,0,0,.52);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;transition:opacity var(--dur) var(--ease);
+      padding:20px;
+    }
+    .prod-card:hover .prod-hover{opacity:1}
+    .prod-hover .btn{width:100%;max-width:220px}
+
+    .prod-body{padding:16px 18px 20px}
+    .prod-cat{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+    .prod-name{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--black);line-height:1.25;margin-bottom:8px}
+    .prod-price{font-size:.85rem;font-weight:600;color:var(--gray-mid)}
+    .prod-price strong{color:var(--red);font-size:1rem}
+    .prod-footer{display:flex;gap:8px;margin-top:14px}
+    .prod-footer .btn{flex:1;height:38px;font-size:.75rem;padding:0 10px}
+
+    /* ══════════════════════════════════════════════
+       EDITORIAL / COLEÇÕES
+    ══════════════════════════════════════════════ */
+    .collections{background:#fff;padding:96px 0}
+    .col-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;gap:20px}
+
+    .editorial{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      grid-template-rows:460px 460px;
+      gap:16px;
+    }
+    .ec{position:relative;overflow:hidden;border-radius:var(--r-md);cursor:pointer;background:var(--gray-100)}
+    .ec:nth-child(1){grid-column:1/6;grid-row:1}
+    .ec:nth-child(2){grid-column:6/9;grid-row:1}
+    .ec:nth-child(3){grid-column:9/13;grid-row:1}
+    .ec:nth-child(4){grid-column:1/5;grid-row:2}
+    .ec:nth-child(5){grid-column:5/9;grid-row:2}
+    .ec:nth-child(6){grid-column:9/13;grid-row:2}
+
+    .ec img{width:100%;height:100%;transition:transform .55s var(--ease)}
+    .ec:hover img{transform:scale(1.06)}
+    .ec-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.1) 55%,transparent 100%);
+      opacity:0;transition:opacity var(--dur) var(--ease);
+      display:flex;flex-direction:column;justify-content:flex-end;padding:24px;
+    }
+    .ec:hover .ec-overlay{opacity:1}
+    .ec-content{transform:translateY(6px);transition:transform var(--dur) var(--ease)}
+    .ec:hover .ec-content{transform:translateY(0)}
+    .ec-actions{display:flex;gap:8px;margin-top:12px}
+
+    .ec-info{
+      position:absolute;bottom:0;left:0;right:0;padding:18px 20px;
+      background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 100%);
+    }
+    .ec-tag{
+      display:inline-block;background:var(--red);color:#fff;
+      font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+      padding:3px 9px;border-radius:var(--r-full);margin-bottom:6px;
+    }
+    .ec-name{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:#fff;line-height:1.2}
+    .ec-price{color:rgba(255,255,255,.8);font-size:.82rem;margin-top:3px}
+
+    /* ══════════════════════════════════════════════
+       PROMO STRIP
+    ══════════════════════════════════════════════ */
+    .promo-strip{
+      margin:0;
+      display:grid;grid-template-columns:1fr 1fr;
+      overflow:hidden;min-height:340px;
+    }
+    .promo-content{
+      background:var(--red);
+      display:flex;flex-direction:column;justify-content:center;
+      padding:56px 48px;
+    }
+    .promo-content .eyebrow{color:rgba(255,255,255,.7)}
+    .promo-content .eyebrow::before{background:rgba(255,255,255,.5)}
+    .promo-title{
+      font-family:var(--font-display);
+      font-size:clamp(2rem,3.5vw,3.2rem);font-weight:600;
+      color:#fff;line-height:1.1;margin:14px 0 12px;
+    }
+    .promo-desc{font-size:.92rem;font-weight:300;color:rgba(255,255,255,.85);line-height:1.75;margin-bottom:28px;max-width:380px}
+    .promo-img{position:relative;overflow:hidden}
+    .promo-img img{width:100%;height:100%}
+
+    /* ══════════════════════════════════════════════
+       LOOKBOOK / INSTAGRAM
+    ══════════════════════════════════════════════ */
+    .lookbook{background:var(--gray-100);padding:96px 0}
+    .lookbook-header{text-align:center;margin-bottom:44px}
+    .insta-handle{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:.78rem;font-weight:600;color:var(--gray-mid);margin-bottom:8px;
+    }
+    .ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:36px}
+    .ig-cell{aspect-ratio:1;overflow:hidden;border-radius:var(--r-sm);position:relative;cursor:pointer}
+    .ig-cell img{width:100%;height:100%;transition:transform .5s var(--ease)}
+    .ig-cell:hover img{transform:scale(1.09)}
+    .ig-hover{
+      position:absolute;inset:0;
+      background:rgba(236,0,0,.55);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-size:1.5rem;
+      opacity:0;transition:opacity var(--dur) var(--ease);
+    }
+    .ig-cell:hover .ig-hover{opacity:1}
+    .lookbook-cta{text-align:center}
+
+    /* ══════════════════════════════════════════════
+       DEPOIMENTOS
+    ══════════════════════════════════════════════ */
+    .reviews{background:#fff;padding:96px 0;overflow:hidden}
+    .reviews-header{text-align:center;margin-bottom:44px}
+    .reviews-track{
+      display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+      scrollbar-width:none;padding-bottom:8px;
+    }
+    .reviews-track::-webkit-scrollbar{display:none}
+    .review-card{
+      flex-shrink:0;width:320px;scroll-snap-align:start;
+      background:var(--gray-100);border-radius:var(--r-lg);padding:28px;
+    }
+    .review-stars{color:var(--red);font-size:.8rem;letter-spacing:3px;margin-bottom:14px}
+    .review-text{
+      font-family:var(--font-display);font-size:1rem;font-style:italic;
+      line-height:1.75;color:var(--gray-dark);margin-bottom:20px;
+    }
+    .review-author{display:flex;align-items:center;gap:12px}
+    .review-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--border)}
+    .review-avatar img{width:100%;height:100%}
+    .review-name{font-size:.85rem;font-weight:600;color:var(--black)}
+    .review-meta{font-size:.72rem;color:var(--gray-mid)}
+
+    /* ══════════════════════════════════════════════
+       CONTATO
+    ══════════════════════════════════════════════ */
+    .contact{background:var(--gray-100);padding:96px 0}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+    .contact-left .display-md{margin:12px 0}
+    .contact-left .lead{margin-bottom:36px}
+    .contact-rows{display:flex;flex-direction:column;gap:14px}
+    .contact-row{display:flex;align-items:center;gap:14px}
+    .contact-icon{
+      width:44px;height:44px;flex-shrink:0;background:#fff;
+      border:1px solid var(--border);border-radius:var(--r-md);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--red);font-size:.95rem;
+    }
+    .contact-lbl{font-size:.68rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-soft);display:block;margin-bottom:1px}
+    .contact-val{font-size:.92rem;font-weight:600;color:var(--black)}
+
+    .cta-card{
+      background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);
+      padding:48px 40px;text-align:center;box-shadow:var(--sh-sm);
+    }
+    .wa-orb{
+      width:80px;height:80px;background:#25D366;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-size:2rem;margin:0 auto 28px;
+      box-shadow:0 8px 32px rgba(37,211,102,.32);
+      animation:waPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes waPulse{0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.32)}50%{box-shadow:0 8px 48px rgba(37,211,102,.52);transform:scale(1.04)}}
+    .cta-card h3{font-family:var(--font-display);font-size:1.7rem;font-weight:600;margin-bottom:8px}
+    .cta-card p{font-size:.88rem;font-weight:300;color:var(--gray-mid);line-height:1.75;margin-bottom:28px}
+
+    /* ══════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════ */
+    .footer{background:var(--red);color:rgba(255,255,255,.82);padding:64px 0 28px}
+    .footer-grid{
+      display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+      padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.22);
+      margin-bottom:28px;
+    }
+    .footer-brand{}
+    .footer-logo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .footer-logo img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.6);flex-shrink:0}
+    .footer-logo-name{font-family:var(--font-display);font-size:1.5rem;font-weight:700;letter-spacing:2px;color:#fff;display:block;line-height:1}
+    .footer-logo-sub{font-size:.55rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.55);display:block;margin-top:4px}
+    .footer-desc{font-size:.82rem;line-height:1.8;color:rgba(255,255,255,.82);margin-bottom:24px;max-width:280px}
+    .footer-socials{display:flex;gap:8px}
+    .f-social{
+      width:36px;height:36px;border-radius:var(--r-sm);
+      border:1.5px solid rgba(255,255,255,.35);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-size:.85rem;transition:all var(--dur) var(--ease);
+    }
+    .f-social:hover{background:#fff;border-color:#fff;color:var(--red)}
+
+    .footer-col h5{
+      font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+      color:#fff;margin-bottom:18px;padding-bottom:10px;
+      border-bottom:1px solid rgba(255,255,255,.25);
+    }
+    .footer-col ul li{margin-bottom:9px}
+    .footer-col ul li a{
+      font-size:.82rem;color:rgba(255,255,255,.78);
+      transition:all var(--dur) var(--ease);display:inline-flex;align-items:center;gap:0;
+    }
+    .footer-col ul li a:hover{color:#fff;font-weight:600;padding-left:6px}
+
+    .footer-bottom{
+      display:flex;align-items:center;justify-content:space-between;
+      font-size:.75rem;color:rgba(255,255,255,.65);
+    }
+    .footer-bottom strong{color:#fff}
+
+    /* ══════════════════════════════════════════════
+       WHATSAPP FLOAT
+    ══════════════════════════════════════════════ */
+    .float-wa{
+      position:fixed;bottom:28px;right:28px;z-index:800;
+      width:54px;height:54px;background:#25D366;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-size:1.45rem;
+      box-shadow:0 6px 24px rgba(37,211,102,.48);
+      transition:all var(--dur) var(--ease);
+    }
+    .float-wa:hover{transform:scale(1.1);box-shadow:0 10px 36px rgba(37,211,102,.6)}
+    .float-wa-tip{
+      position:absolute;right:62px;white-space:nowrap;
+      background:var(--black);color:#fff;font-size:.72rem;font-weight:600;
+      padding:6px 14px;border-radius:var(--r-full);
+      opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease);
+    }
+    .float-wa:hover .float-wa-tip{opacity:1}
+
+    /* ══════════════════════════════════════════════
+       SCROLL ANIMATIONS
+    ══════════════════════════════════════════════ */
+    [data-a]{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+    [data-a].in{opacity:1;transform:translateY(0)}
+    [data-a][data-d="1"]{transition-delay:.1s}
+    [data-a][data-d="2"]{transition-delay:.18s}
+    [data-a][data-d="3"]{transition-delay:.26s}
+    [data-a][data-d="4"]{transition-delay:.34s}
+    [data-a][data-d="5"]{transition-delay:.42s}
+    [data-a][data-d="6"]{transition-delay:.50s}
+    [data-a][data-d="7"]{transition-delay:.58s}
+    [data-a][data-d="8"]{transition-delay:.66s}
+
+    /* ══════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════ */
+    @media(max-width:1100px){
+      .editorial{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,340px)}
+      .ec:nth-child(n){grid-column:auto;grid-row:auto}
+      .products-grid{grid-template-columns:repeat(3,1fr)}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+    }
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;min-height:auto}
+      .hero-right{height:420px}
+      .hero-left{max-width:100%;padding:56px 0;margin:0}
+      .promo-strip{grid-template-columns:1fr}
+      .promo-img{height:260px}
+      .products-grid{grid-template-columns:repeat(2,1fr)}
+      .ig-grid{grid-template-columns:repeat(4,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      .nav-left,.nav-right{display:none}
+      .hamburger{display:flex}
+    }
+    @media(max-width:640px){
+      .features-grid{grid-template-columns:1fr 1fr}
+      .feat:nth-child(2){border-right:none}
+      .feat:nth-child(3){border-top:1px solid var(--border);border-right:1px solid var(--border)}
+      .feat:nth-child(4){border-top:1px solid var(--border)}
+      .editorial{grid-template-columns:1fr;grid-template-rows:repeat(6,300px)}
+      .products-grid{grid-template-columns:1fr 1fr}
+      .ig-grid{grid-template-columns:repeat(3,1fr)}
+      .footer-grid{grid-template-columns:1fr}
+      .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+      .review-card{width:260px}
+      .wrap{padding:0 18px}
+    }
+    @media(max-width:420px){
+      .hero-left{padding:40px 0}
+      .hero-actions{flex-direction:column}
+      .hero-actions .btn{width:100%}
+      .products-grid{grid-template-columns:1fr}
+      .ig-grid{grid-template-columns:repeat(2,1fr)}
+      .features-grid{grid-template-columns:1fr}
+      .feat{border-right:none!important;border-top:1px solid var(--border)}
+      .feat:first-child{border-top:none}
+      .hero-stats{flex-wrap:wrap;gap:24px}
+      .nav{padding:0 18px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<div class="topbar">
+  <span>🔥 <strong>30 anos</strong> de moda de qualidade</span>
+  <span class="topbar-sep">|</span>
+  <span>📍 Reriutaba &amp; Guaraciaba — CE</span>
+  <span class="topbar-sep">|</span>
+  <span>💳 Parcele em até <strong>10x sem juros</strong></span>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header class="header" id="header">
+  <nav class="nav">
+    <ul class="nav-left">
+      <li><a href="#inicio"   class="nav-link">Início</a></li>
+      <li><a href="#loja"     class="nav-link">Loja</a></li>
+      <li><a href="#colecoes" class="nav-link">Coleções</a></li>
+      <li><a href="#lookbook" class="nav-link">Lookbook</a></li>
+      <li><a href="#contato"  class="nav-link">Contato</a></li>
+    </ul>
+
+    <a href="#inicio" class="nav-logo">
+      <img src="img/logo.jpg" alt="Moda Quente" />
+      <div>
+        <span class="logo-name">Moda Quente</span>
+        <span class="logo-sub">Moda Feminina</span>
+      </div>
+    </a>
+
+    <div class="nav-right">
+      <a href="https://www.instagram.com/moda_quente/" target="_blank" class="nav-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/5588999712510?text=Olá! Vim pelo site da Moda Quente 👗" target="_blank" class="nav-btn">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+
+    <div class="hamburger" id="ham" onclick="openMenu()"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mob-menu" id="mobMenu">
+  <div class="mob-head">
+    <a href="#inicio" class="nav-logo" onclick="closeMenu()">
+      <img src="img/logo.jpg" alt="Moda Quente" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--red)" />
+      <span class="logo-name">Moda Quente</span>
+    </a>
+    <div class="mob-close" onclick="closeMenu()"><i class="fas fa-times"></i></div>
+  </div>
+  <nav class="mob-links">
+    <a href="#inicio"   onclick="closeMenu()">Início</a>
+    <a href="#loja"     onclick="closeMenu()">Loja</a>
+    <a href="#colecoes" onclick="closeMenu()">Coleções</a>
+    <a href="#lookbook" onclick="closeMenu()">Lookbook</a>
+    <a href="#contato"  onclick="closeMenu()">Contato</a>
+  </nav>
+  <div class="mob-actions">
+    <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-instagram"><i class="fab fa-instagram"></i> Seguir @moda_quente</a>
+    <a href="https://wa.me/5588999712510" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Falar no WhatsApp</a>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="inicio">
+  <div class="hero-left wrap" style="padding-left:0;padding-right:56px">
+    <div class="eyebrow hero-eyebrow">Nova Coleção 2025</div>
+    <h1 class="display-xl hero-title">
+      Vista-se com<br><em>elegância</em><br>e atitude
+    </h1>
+    <p class="lead hero-lead">
+      Há 30 anos proporcionando moda de qualidade para a mulher brasileira. Peças exclusivas em Reriutaba e Guaraciaba — e para todo o Brasil.
+    </p>
+    <div class="hero-actions">
+      <a href="#loja" class="btn btn-red btn-lg"><i class="fas fa-store"></i> Ver Loja</a>
+      <a href="https://wa.me/5588999712510?text=Oi! Quero conhecer as peças da Moda Quente 🔥" target="_blank" class="btn btn-outline-black btn-lg">
+        <i class="fab fa-whatsapp"></i> Falar Conosco
+      </a>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stats">
+      <div><span class="stat-num">8.2K</span><span class="stat-lbl">Seguidores</span></div>
+      <div><span class="stat-num">30+</span><span class="stat-lbl">Anos</span></div>
+      <div><span class="stat-num">10x</span><span class="stat-lbl">Sem Juros</span></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="img/post5.jpg" alt="Moda Quente — Moda Feminina" loading="eager" />
+    <div class="hero-right-overlay"></div>
+    <div class="hero-badge-tag">Nova Coleção</div>
+    <div class="hero-card">
+      <div class="hero-card-img"><img src="img/logo.jpg" alt="Logo" /></div>
+      <div>
+        <span class="hero-card-title">Moda Quente</span>
+        <span class="hero-card-sub">30 anos de qualidade · CE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Moda Feminina<span class="ticker-dot"></span></span>
+    <span class="ticker-item">30 Anos de Qualidade<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Reriutaba · Guaraciaba<span class="ticker-dot"></span></span>
+    <span class="ticker-item">10x Sem Juros<span class="ticker-dot"></span></span>
+    <span class="ticker-item">@moda_quente<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Estilo Exclusivo<span class="ticker-dot"></span></span>
+    <span class="ticker-item">@modaquente_kids<span class="ticker-dot"></span></span>
+    <!-- duplicado para loop -->
+    <span class="ticker-item">Moda Feminina<span class="ticker-dot"></span></span>
+    <span class="ticker-item">30 Anos de Qualidade<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Reriutaba · Guaraciaba<span class="ticker-dot"></span></span>
+    <span class="ticker-item">10x Sem Juros<span class="ticker-dot"></span></span>
+    <span class="ticker-item">@moda_quente<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Estilo Exclusivo<span class="ticker-dot"></span></span>
+    <span class="ticker-item">@modaquente_kids<span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- ══ FEATURES ══ -->
+<div class="features-strip">
+  <div class="wrap">
+    <div class="features-grid">
+      <div class="feat"><div class="feat-icon"><i class="fas fa-truck-fast"></i></div><div><span class="feat-title">Frete para todo Brasil</span><span class="feat-sub">Consulte disponibilidade</span></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-shield-halved"></i></div><div><span class="feat-title">Pagamento Seguro</span><span class="feat-sub">Pix · Cartão · Boleto</span></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-gem"></i></div><div><span class="feat-title">Peças Exclusivas</span><span class="feat-sub">Seleção especial de moda</span></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-rotate-left"></i></div><div><span class="feat-title">Troca Garantida</span><span class="feat-sub">Até 7 dias após recebimento</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LOJA / SHOP ══ -->
+<section class="shop" id="loja">
+  <div class="wrap">
+    <div class="shop-header" data-a>
+      <div class="shop-header-left">
+        <div class="eyebrow">Nossa Loja</div>
+        <h2 class="display-lg" style="margin-top:10px">Produtos em Destaque</h2>
+      </div>
+      <a href="https://www.instagram.com/moda_quente/" target="_blank" class="shop-link">
+        Ver tudo no Instagram <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <!-- Filtros de categoria -->
+    <div class="shop-filters" data-a data-d="1">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="vestidos">Vestidos</button>
+      <button class="filter-btn" data-filter="conjuntos">Conjuntos</button>
+      <button class="filter-btn" data-filter="blusas">Blusas &amp; Tops</button>
+      <button class="filter-btn" data-filter="casual">Casual</button>
+      <button class="filter-btn" data-filter="festa">Festa &amp; Social</button>
+    </div>
+
+    <!-- Grid de produtos -->
+    <div class="products-grid" id="productsGrid">
+
+      <div class="prod-card" data-a data-d="1" data-cat="vestidos">
+        <div class="prod-img">
+          <img src="img/post1.jpg" alt="Vestido Exclusivo" loading="lazy" />
+          <span class="prod-badge">🔥 Novo</span>
+          <div class="prod-hover">
+            <a href="https://wa.me/5588999712510?text=Olá! Quero saber mais sobre esse vestido que vi no site 👗" target="_blank" class="btn btn-white btn-sm">
+              <i class="fab fa-whatsapp"></i> Tenho interesse
+            </a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Vestidos</div>
+          <div class="prod-name">Vestido Feminino</div>
+          <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
+          <div class="prod-footer">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse vestido no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-a data-d="2" data-cat="conjuntos">
+        <div class="prod-img">
+          <img src="img/post2.jpg" alt="Conjunto Exclusivo" loading="lazy" />
+          <span class="prod-badge destaque">Destaque</span>
+          <div class="prod-hover">
+            <a href="https://wa.me/5588999712510?text=Olá! Quero saber mais sobre esse conjunto que vi no site 👗" target="_blank" class="btn btn-white btn-sm">
+              <i class="fab fa-whatsapp"></i> Tenho interesse
+            </a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Conjuntos</div>
+          <div class="prod-name">Conjunto Elegante</div>
+          <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
+          <div class="prod-footer">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse conjunto no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-a data-d="3" data-cat="casual">
+        <div class="prod-img">
+          <img src="img/post3.jpg" alt="Look Casual" loading="lazy" />
+          <div class="prod-hover">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi essa peça no site e quero saber mais 👗" target="_blank" class="btn btn-white btn-sm">
+              <i class="fab fa-whatsapp"></i> Tenho interesse
+            </a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Casual</div>
+          <div class="prod-name">Look do Dia</div>
+          <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
+          <div class="prod-footer">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse look no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-a data-d="4" data-cat="festa">
+        <div class="prod-img">
+          <img src="img/post4.jpg" alt="Look Festa" loading="lazy" />
+          <span class="prod-badge novo">Social</span>
+          <div class="prod-hover">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi essa peça no site e quero saber mais 👗" target="_blank" class="btn btn-white btn-sm">
+              <i class="fab fa-whatsapp"></i> Tenho interesse
+            </a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Festa &amp; Social</div>
+          <div class="prod-name">Peça Social Exclusiva</div>
+          <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
+          <div class="prod-footer">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi essa peça social no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-a data-d="5" data-cat="blusas">
+        <div class="prod-img">
+          <img src="img/post6.jpg" alt="Blusa Feminina" loading="lazy" />
+          <div class="prod-hover">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi essa blusa no site e quero saber mais 👗" target="_blank" class="btn btn-white btn-sm">
+              <i class="fab fa-whatsapp"></i> Tenho interesse
+            </a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Blusas &amp; Tops</div>
+          <div class="prod-name">Blusa Tendência</div>
+          <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
+          <div class="prod-footer">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi essa blusa no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-a data-d="6" data-cat="vestidos">
+        <div class="prod-img">
+          <img src="img/post7.jpg" alt="Vestido Moda Quente" loading="lazy" />
+          <span class="prod-badge">Exclusivo</span>
+          <div class="prod-hover">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse vestido no site e quero saber mais 👗" target="_blank" class="btn btn-white btn-sm">
+              <i class="fab fa-whatsapp"></i> Tenho interesse
+            </a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Vestidos</div>
+          <div class="prod-name">Vestido Exclusivo</div>
+          <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
+          <div class="prod-footer">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse vestido exclusivo no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-a data-d="7" data-cat="conjuntos">
+        <div class="prod-img">
+          <img src="img/post8.jpg" alt="Conjunto Moda Quente" loading="lazy" />
+          <div class="prod-hover">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse conjunto no site e quero saber mais 👗" target="_blank" class="btn btn-white btn-sm">
+              <i class="fab fa-whatsapp"></i> Tenho interesse
+            </a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Conjuntos</div>
+          <div class="prod-name">Conjunto Premium</div>
+          <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
+          <div class="prod-footer">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse conjunto no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-a data-d="8" data-cat="casual">
+        <div class="prod-img">
+          <img src="img/post9.jpg" alt="Look Casual" loading="lazy" />
+          <span class="prod-badge novo">Novo</span>
+          <div class="prod-hover">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi essa peça no site e quero saber mais 👗" target="_blank" class="btn btn-white btn-sm">
+              <i class="fab fa-whatsapp"></i> Tenho interesse
+            </a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Casual</div>
+          <div class="prod-name">Moda do Dia a Dia</div>
+          <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
+          <div class="prod-footer">
+            <a href="https://wa.me/5588999712510?text=Olá! Vi essa peça casual no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /products-grid -->
+
+    <div style="text-align:center;margin-top:44px" data-a>
+      <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-lg">
+        <i class="fab fa-instagram"></i> Ver todos os produtos no Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COLEÇÕES EDITORIAIS ══ -->
+<section class="collections" id="colecoes">
+  <div class="wrap">
+    <div class="col-header">
+      <div>
+        <div class="eyebrow" data-a>Coleções em Destaque</div>
+        <h2 class="display-lg" style="margin-top:10px" data-a data-d="1">Looks que fazem<br>você brilhar</h2>
+      </div>
+      <a href="https://www.instagram.com/moda_quente/" target="_blank" class="shop-link" data-a data-d="2">
+        Ver tudo <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="editorial">
+      <div class="ec" data-a>
+        <img src="img/post10.jpg" alt="Coleção" loading="lazy" />
+        <div class="ec-info"><span class="ec-tag">🔥 Nova Peça</span><div class="ec-name">Look Exclusivo</div></div>
+        <div class="ec-overlay"><div class="ec-content">
+          <div class="ec-name" style="color:#fff;font-size:1.2rem">Look Exclusivo</div>
+          <div class="ec-actions">
+            <a href="https://wa.me/5588999712510?text=Vi esse look e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+            <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-white btn-sm">Ver no Insta</a>
+          </div>
+        </div></div>
+      </div>
+      <div class="ec" data-a data-d="1">
+        <img src="img/post11.jpg" alt="Coleção" loading="lazy" />
+        <div class="ec-info"><span class="ec-tag">✨ Tendência</span><div class="ec-name">Peça Tendência</div></div>
+        <div class="ec-overlay"><div class="ec-content">
+          <div class="ec-name" style="color:#fff;font-size:1.2rem">Peça Tendência</div>
+          <div class="ec-actions">
+            <a href="https://wa.me/5588999712510?text=Vi essa peça e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+          </div>
+        </div></div>
+      </div>
+      <div class="ec" data-a data-d="2">
+        <img src="img/post12.jpg" alt="Coleção" loading="lazy" />
+        <div class="ec-info"><span class="ec-tag">💎 Exclusivo</span><div class="ec-name">Estilo Exclusivo</div></div>
+        <div class="ec-overlay"><div class="ec-content">
+          <div class="ec-name" style="color:#fff;font-size:1.2rem">Estilo Exclusivo</div>
+          <div class="ec-actions">
+            <a href="https://wa.me/5588999712510?text=Vi esse look exclusivo e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+          </div>
+        </div></div>
+      </div>
+      <div class="ec" data-a data-d="1">
+        <img src="img/post4.jpg" alt="Coleção" loading="lazy" />
+        <div class="ec-info"><div class="ec-name">Moda Feminina</div></div>
+        <div class="ec-overlay"><div class="ec-content">
+          <div class="ec-name" style="color:#fff;font-size:1.2rem">Moda Feminina</div>
+          <div class="ec-actions">
+            <a href="https://wa.me/5588999712510?text=Vi essa peça e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+          </div>
+        </div></div>
+      </div>
+      <div class="ec" data-a data-d="2">
+        <img src="img/post5.jpg" alt="Coleção" loading="lazy" />
+        <div class="ec-info"><span class="ec-tag">☀️ 2025</span><div class="ec-name">Coleção 2025</div></div>
+        <div class="ec-overlay"><div class="ec-content">
+          <div class="ec-name" style="color:#fff;font-size:1.2rem">Coleção 2025</div>
+          <div class="ec-actions">
+            <a href="https://wa.me/5588999712510?text=Vi essa peça da coleção 2025 e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+          </div>
+        </div></div>
+      </div>
+      <div class="ec" data-a data-d="3">
+        <img src="img/post6.jpg" alt="Coleção" loading="lazy" />
+        <div class="ec-info"><div class="ec-name">Look Especial</div></div>
+        <div class="ec-overlay"><div class="ec-content">
+          <div class="ec-name" style="color:#fff;font-size:1.2rem">Look Especial</div>
+          <div class="ec-actions">
+            <a href="https://wa.me/5588999712510?text=Vi esse look especial e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROMO STRIP ══ -->
+<div class="promo-strip" data-a>
+  <div class="promo-content">
+    <div class="eyebrow">Oferta Especial</div>
+    <h2 class="promo-title">Peças com<br>preço especial!</h2>
+    <p class="promo-desc">Entre em contato pelo WhatsApp e pergunte sobre nossas promoções exclusivas. Temos sempre novidades quentinhas esperando por você.</p>
+    <a href="https://wa.me/5588999712510?text=Oi! Quero saber das promoções da Moda Quente 🔥" target="_blank" class="btn btn-outline-white" style="align-self:flex-start">
+      <i class="fab fa-whatsapp"></i> Ver Promoções
+    </a>
+  </div>
+  <div class="promo-img">
+    <img src="img/post3.jpg" alt="Promoção Moda Quente" loading="lazy" />
+  </div>
+</div>
+
+<!-- ══ LOOKBOOK / INSTAGRAM ══ -->
+<section class="lookbook" id="lookbook">
+  <div class="wrap">
+    <div class="lookbook-header" data-a>
+      <div class="insta-handle"><i class="fab fa-instagram"></i> @moda_quente</div>
+      <h2 class="display-md" style="margin:8px 0">Lookbook</h2>
+      <p class="lead" style="margin:0 auto;max-width:480px">Siga a gente no Instagram e fique por dentro de todos os lançamentos</p>
+    </div>
+    <div class="ig-grid">
+      <div class="ig-cell" data-a><img src="img/post1.jpg" alt="Look" loading="lazy" /><div class="ig-hover"><i class="fab fa-instagram"></i></div></div>
+      <div class="ig-cell" data-a data-d="1"><img src="img/post2.jpg" alt="Look" loading="lazy" /><div class="ig-hover"><i class="fab fa-instagram"></i></div></div>
+      <div class="ig-cell" data-a data-d="2"><img src="img/post7.jpg" alt="Look" loading="lazy" /><div class="ig-hover"><i class="fab fa-instagram"></i></div></div>
+      <div class="ig-cell" data-a data-d="3"><img src="img/post8.jpg" alt="Look" loading="lazy" /><div class="ig-hover"><i class="fab fa-instagram"></i></div></div>
+      <div class="ig-cell" data-a data-d="4"><img src="img/post11.jpg" alt="Look" loading="lazy" /><div class="ig-hover"><i class="fab fa-instagram"></i></div></div>
+      <div class="ig-cell" data-a data-d="5"><img src="img/post12.jpg" alt="Look" loading="lazy" /><div class="ig-hover"><i class="fab fa-instagram"></i></div></div>
+    </div>
+    <div class="lookbook-cta" data-a>
+      <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-instagram btn-lg">
+        <i class="fab fa-instagram"></i> Seguir @moda_quente
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEPOIMENTOS ══ -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="reviews-header" data-a>
+      <div class="eyebrow" style="justify-content:center">Avaliações</div>
+      <h2 class="display-md" style="margin-top:10px">O que nossas clientes dizem</h2>
+    </div>
+    <div class="reviews-track">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"As peças são lindas e de excelente qualidade! Recebi super rápido e o atendimento foi maravilhoso. Com certeza vou comprar mais!"</p>
+        <div class="review-author"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=80&q=70" alt="Ana" loading="lazy" /></div><div><div class="review-name">Ana Lima</div><div class="review-meta">Cliente há 3 anos</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Amei tudo! O vestido ficou perfeito, caimento incrível. Já indiquei para todas as minhas amigas. A Moda Quente é referência!"</p>
+        <div class="review-author"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=80&q=70" alt="Carla" loading="lazy" /></div><div><div class="review-name">Carla Souza</div><div class="review-meta">Cliente há 2 anos</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Qualidade premium a preço justo. Me sinto elegante em qualquer ocasião. 30 anos de tradição e qualidade que se vê em cada peça!"</p>
+        <div class="review-author"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=80&q=70" alt="Júlia" loading="lazy" /></div><div><div class="review-name">Júlia Martins</div><div class="review-meta">Cliente há 5 anos</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Atendimento nota 10! Tirei todas as dúvidas pelo WhatsApp e fui super bem atendida. A blusa ficou ainda mais linda do que nas fotos."</p>
+        <div class="review-author"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=70" alt="Fernanda" loading="lazy" /></div><div><div class="review-name">Fernanda Rocha</div><div class="review-meta">Cliente há 1 ano</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"A melhor loja de Reriutaba! Sempre encontro peças únicas. A Moda Quente tem um cuidado especial na seleção. Minha loja favorita de sempre!"</p>
+        <div class="review-author"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=70" alt="Patrícia" loading="lazy" /></div><div><div class="review-name">Patrícia Alves</div><div class="review-meta">Cliente há 8 anos</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTATO ══ -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-left" data-a>
+        <div class="eyebrow">Fale Conosco</div>
+        <h2 class="display-md">Sua satisfação é<br><em style="color:var(--red)">nossa prioridade</em></h2>
+        <p class="lead">Tire dúvidas sobre peças, tamanhos, pagamento ou entrega. Estamos aqui há 30 anos para atender você com todo carinho.</p>
+        <div class="contact-rows">
+          <div class="contact-row"><div class="contact-icon"><i class="fab fa-instagram"></i></div><div><span class="contact-lbl">Instagram</span><span class="contact-val">@moda_quente</span></div></div>
+          <div class="contact-row"><div class="contact-icon"><i class="fab fa-whatsapp"></i></div><div><span class="contact-lbl">WhatsApp</span><span class="contact-val">(88) 99971-2510</span></div></div>
+          <div class="contact-row"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div><span class="contact-lbl">Lojas Físicas</span><span class="contact-val">Reriutaba · Guaraciaba — CE</span></div></div>
+          <div class="contact-row"><div class="contact-icon"><i class="fas fa-credit-card"></i></div><div><span class="contact-lbl">Parcelamento</span><span class="contact-val">Até 10x sem juros no cartão</span></div></div>
+          <div class="contact-row"><div class="contact-icon"><i class="fab fa-instagram" style="font-size:.8rem"></i></div><div><span class="contact-lbl">Loja Kids</span><span class="contact-val">@modaquente_kids</span></div></div>
+        </div>
+      </div>
+      <div class="cta-card" data-a data-d="2">
+        <div class="wa-orb"><i class="fab fa-whatsapp"></i></div>
+        <h3>Chamar no WhatsApp</h3>
+        <p>Atendimento rápido e personalizado. Envie uma mensagem — respondemos em minutos com todo carinho!</p>
+        <a href="https://wa.me/5588999712510?text=Olá, Moda Quente! Vim pelo site e quero conhecer as peças 🛍️" target="_blank" class="btn btn-whatsapp btn-lg" style="width:100%;justify-content:center">
+          <i class="fab fa-whatsapp"></i> Iniciar Conversa
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="img/logo.jpg" alt="Logo Moda Quente" />
+          <div>
+            <span class="footer-logo-name">Moda Quente</span>
+            <span class="footer-logo-sub">Moda Feminina</span>
+          </div>
+        </div>
+        <p class="footer-desc">Há 30 anos proporcionando moda de qualidade. Lojas em Reriutaba e Guaraciaba — CE. Parcele em até 10x sem juros. 📲 (88) 99971-2510</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/moda_quente/" target="_blank" class="f-social"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/5588999712510" target="_blank" class="f-social"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.instagram.com/modaquente_kids/" target="_blank" class="f-social" title="@modaquente_kids" style="font-size:.7rem;font-weight:700">Kids</a>
+          <a href="#" class="f-social"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navegação</h5>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#loja">Loja</a></li>
+          <li><a href="#colecoes">Coleções</a></li>
+          <li><a href="#lookbook">Lookbook</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categorias</h5>
+        <ul>
+          <li><a href="#">Vestidos</a></li>
+          <li><a href="#">Conjuntos</a></li>
+          <li><a href="#">Blusas &amp; Tops</a></li>
+          <li><a href="#">Casual</a></li>
+          <li><a href="#">Festa &amp; Social</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Informações</h5>
+        <ul>
+          <li><a href="#">Trocas e Devoluções</a></li>
+          <li><a href="#">Formas de Pagamento</a></li>
+          <li><a href="#">Frete e Entrega</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="https://www.instagram.com/modaquente_kids/" target="_blank">@modaquente_kids</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <strong>Moda Quente</strong>. Todos os direitos reservados.</p>
+      <p>Feito com ❤️ para a mulher brasileira</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ WHATSAPP FLOAT ══ -->
+<a href="https://wa.me/5588999712510?text=Olá, Moda Quente! 👗" target="_blank" class="float-wa" title="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span class="float-wa-tip">Falar no WhatsApp</span>
+</a>
+
+<!-- ══ SCRIPTS ══ -->
+<script>
+  // Header shadow on scroll
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), {passive:true});
+
+  // Mobile menu
+  function openMenu()  { document.getElementById('mobMenu').classList.add('open');  document.body.style.overflow='hidden'; }
+  function closeMenu() { document.getElementById('mobMenu').classList.remove('open'); document.body.style.overflow=''; }
+
+  // Scroll animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, {threshold:.1, rootMargin:'0px 0px -36px 0px'});
+  document.querySelectorAll('[data-a]').forEach(el => obs.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) navLinks.forEach(l => {
+        l.style.color = l.getAttribute('href') === '#'+e.target.id ? 'var(--red)' : '';
+      });
+    });
+  }, {threshold:.45}).forEach ? null : void 0;
+  // simpler scroll spy
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if(scrollY >= s.offsetTop - 120) cur = s.id; });
+    navLinks.forEach(l => l.style.color = l.getAttribute('href')==='#'+cur ? 'var(--red)' : '');
+  }, {passive:true});
+
+  // Product category filter
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.prod-card').forEach(card => {
+        const show = filter === 'todos' || card.dataset.cat === filter;
+        card.style.display = show ? 'block' : 'none';
+        card.style.animation = show ? 'fadeInUp .35s var(--ease) forwards' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  @keyframes fadeInUp{
+    from{opacity:0;transform:translateY(16px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+</style>
+
+</body>
+</html>
