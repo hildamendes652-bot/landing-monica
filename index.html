@@ -15,16 +15,16 @@
 
   <style>
     /* ══════════════════════════════════════════════
-       DESIGN TOKENS — PALETA SANTANDER
+       DESIGN TOKENS — PALETA AZUL
     ══════════════════════════════════════════════ */
     :root {
-      --red:        #EC0000;
-      --red-dark:   #CC0000;
-      --red-deeper: #A30000;
-      --red-light:  #FF3333;
-      --red-10:     rgba(236,0,0,.10);
-      --red-20:     rgba(236,0,0,.20);
-      --red-30:     rgba(236,0,0,.30);
+      --blue:        #0057D9;
+      --blue-dark:   #0047B3;
+      --blue-deeper: #00357F;
+      --blue-light:  #3B82F6;
+      --blue-10:     rgba(0,87,217,.10);
+      --blue-20:     rgba(0,87,217,.20);
+      --blue-30:     rgba(0,87,217,.30);
 
       --black:      #1A1A1A;
       --gray-dark:  #333333;
@@ -50,7 +50,7 @@
       --sh-sm: 0 1px 4px rgba(0,0,0,.07);
       --sh-md: 0 4px 20px rgba(0,0,0,.09);
       --sh-lg: 0 12px 48px rgba(0,0,0,.13);
-      --sh-red: 0 6px 28px rgba(236,0,0,.30);
+      --sh-blue: 0 6px 28px rgba(0,87,217,.30);
     }
 
     /* ══════════════════════════════════════════════
@@ -78,9 +78,9 @@
     ══════════════════════════════════════════════ */
     .eyebrow{
       display:inline-flex;align-items:center;gap:10px;
-      font-size:.7rem;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:var(--red);
+      font-size:.7rem;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:var(--blue);
     }
-    .eyebrow::before{content:'';display:block;width:28px;height:1.5px;background:var(--red);flex-shrink:0}
+    .eyebrow::before{content:'';display:block;width:28px;height:1.5px;background:var(--blue);flex-shrink:0}
 
     .display-xl{font-family:var(--font-display);font-size:clamp(3.2rem,6vw,6rem);font-weight:600;line-height:1.04;letter-spacing:-.5px}
     .display-lg{font-family:var(--font-display);font-size:clamp(2.4rem,4.5vw,4rem);font-weight:600;line-height:1.1}
@@ -102,32 +102,32 @@
     .btn-sm{height:40px;padding:0 22px;font-size:.78rem}
     .btn-lg{height:58px;padding:0 44px;font-size:.88rem}
 
-    .btn-red{background:var(--red);color:#fff;box-shadow:var(--sh-red)}
-    .btn-red:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 10px 36px rgba(236,0,0,.4)}
+    .btn-blue{background:var(--blue);color:#fff;box-shadow:var(--sh-blue)}
+    .btn-blue:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,87,217,.4)}
 
     .btn-outline-black{background:transparent;color:var(--black);border:1.5px solid var(--border)}
     .btn-outline-black:hover{border-color:var(--black);background:var(--black);color:#fff}
 
     .btn-outline-white{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
-    .btn-outline-white:hover{background:#fff;color:var(--red);border-color:#fff}
+    .btn-outline-white:hover{background:#fff;color:var(--blue);border-color:#fff}
 
-    .btn-white{background:#fff;color:var(--red);box-shadow:var(--sh-md)}
+    .btn-white{background:#fff;color:var(--blue);box-shadow:var(--sh-md)}
     .btn-white:hover{background:var(--gray-100);transform:translateY(-2px)}
 
     .btn-whatsapp{background:#25D366;color:#fff;box-shadow:0 6px 24px rgba(37,211,102,.32)}
     .btn-whatsapp:hover{background:#1ebe5a;transform:translateY(-2px);box-shadow:0 10px 32px rgba(37,211,102,.44)}
 
     .btn-instagram{
-      background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
-      color:#fff;box-shadow:0 6px 24px rgba(253,29,29,.28);
+      background:linear-gradient(135deg,#1d4ed8,#2563eb,#60a5fa);
+      color:#fff;box-shadow:0 6px 24px rgba(0,87,217,.28);
     }
-    .btn-instagram:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(253,29,29,.4)}
+    .btn-instagram:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,87,217,.4)}
 
     /* ══════════════════════════════════════════════
        TOPBAR
     ══════════════════════════════════════════════ */
     .topbar{
-      background:var(--red-dark);color:#fff;
+      background:var(--blue-dark);color:#fff;
       padding:10px 28px;font-size:.75rem;font-weight:500;letter-spacing:.2px;
       display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;
     }
@@ -155,14 +155,14 @@
     }
     .nav-link::after{
       content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;
-      background:var(--red);transition:width var(--dur) var(--ease);
+      background:var(--blue);transition:width var(--dur) var(--ease);
     }
-    .nav-link:hover{color:var(--red)}
+    .nav-link:hover{color:var(--blue)}
     .nav-link:hover::after{width:100%}
 
     .nav-logo{display:flex;align-items:center;gap:10px;text-align:left}
-    .nav-logo img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--red);flex-shrink:0}
-    .logo-name{font-family:var(--font-display);font-size:1.55rem;font-weight:700;letter-spacing:2px;color:var(--red);line-height:1;display:block}
+    .nav-logo img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--blue);flex-shrink:0}
+    .logo-name{font-family:var(--font-display);font-size:1.55rem;font-weight:700;letter-spacing:2px;color:var(--blue);line-height:1;display:block}
     .logo-sub{font-size:.55rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gray-soft);display:block;margin-top:3px}
 
     .nav-right{display:flex;align-items:center;justify-content:flex-end;gap:12px}
@@ -172,14 +172,14 @@
       color:var(--gray-dark);font-size:.95rem;
       transition:all var(--dur) var(--ease);
     }
-    .nav-icon:hover{background:var(--red-10);color:var(--red)}
+    .nav-icon:hover{background:var(--blue-10);color:var(--blue)}
     .nav-btn{
       height:38px;padding:0 18px;border-radius:var(--r-full);
-      background:var(--red);color:#fff;font-size:.78rem;font-weight:600;
+      background:var(--blue);color:#fff;font-size:.78rem;font-weight:600;
       display:flex;align-items:center;gap:6px;
       transition:all var(--dur) var(--ease);
     }
-    .nav-btn:hover{background:var(--red-dark);transform:translateY(-1px)}
+    .nav-btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
 
     .hamburger{display:none;flex-direction:column;gap:5px;width:38px;height:38px;align-items:center;justify-content:center;cursor:pointer}
     .hamburger span{display:block;width:20px;height:1.5px;background:var(--black);transition:all var(--dur) var(--ease)}
@@ -200,7 +200,7 @@
       padding:12px 0;border-bottom:1px solid var(--border);
       transition:color var(--dur) var(--ease);
     }
-    .mob-links a:hover{color:var(--red)}
+    .mob-links a:hover{color:var(--blue)}
     .mob-actions{display:flex;flex-direction:column;gap:10px;margin-top:28px}
     .mob-actions .btn{width:100%}
 
@@ -214,30 +214,30 @@
     }
     .hero-eyebrow{margin-bottom:20px}
     .hero-title{margin-bottom:22px}
-    .hero-title em{font-style:italic;font-weight:300;color:var(--red)}
+    .hero-title em{font-style:italic;font-weight:300;color:var(--blue)}
     .hero-lead{margin-bottom:36px;max-width:440px}
     .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
     .hero-divider{width:100%;height:1px;background:var(--border);margin-bottom:36px}
     .hero-stats{display:flex;gap:40px}
-    .stat-num{font-family:var(--font-display);font-size:2.2rem;font-weight:600;color:var(--red);line-height:1;display:block}
+    .stat-num{font-family:var(--font-display);font-size:2.2rem;font-weight:600;color:var(--blue);line-height:1;display:block}
     .stat-lbl{font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray-soft);display:block;margin-top:5px}
 
     .hero-right{position:relative;overflow:hidden}
     .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s var(--ease)}
     .hero-right:hover img{transform:scale(1.04)}
-    .hero-right-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(236,0,0,.06) 0%,transparent 55%)}
+    .hero-right-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,87,217,.06) 0%,transparent 55%)}
     .hero-card{
       position:absolute;bottom:32px;left:32px;
       background:#fff;border-radius:var(--r-lg);padding:16px 20px;
       box-shadow:var(--sh-lg);display:flex;align-items:center;gap:14px;
     }
-    .hero-card-img{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--red)}
+    .hero-card-img{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--blue)}
     .hero-card-img img{width:100%;height:100%}
     .hero-card-title{font-weight:700;font-size:.88rem;color:var(--black);display:block}
     .hero-card-sub{font-size:.73rem;color:var(--gray-mid)}
     .hero-badge-tag{
       position:absolute;top:32px;right:32px;
-      background:var(--red);color:#fff;
+      background:var(--blue);color:#fff;
       font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
       padding:7px 14px;border-radius:var(--r-full);
     }
@@ -254,7 +254,7 @@
       font-size:.72rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;
       color:rgba(255,255,255,.75);padding:0 28px;
     }
-    .ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--red);flex-shrink:0}
+    .ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--blue);flex-shrink:0}
 
     /* ══════════════════════════════════════════════
        FEATURES STRIP
@@ -274,9 +274,9 @@
     .feat:hover{background:var(--gray-100)}
     .feat-icon{
       width:44px;height:44px;flex-shrink:0;
-      background:var(--red-10);border-radius:var(--r-md);
+      background:var(--blue-10);border-radius:var(--r-md);
       display:flex;align-items:center;justify-content:center;
-      color:var(--red);font-size:1rem;
+      color:var(--blue);font-size:1rem;
     }
     .feat-title{font-size:.84rem;font-weight:600;color:var(--black);display:block;margin-bottom:2px}
     .feat-sub{font-size:.73rem;color:var(--gray-mid)}
@@ -289,7 +289,7 @@
     .shop-header-left{}
     .shop-link{
       display:inline-flex;align-items:center;gap:6px;
-      font-size:.8rem;font-weight:600;color:var(--red);
+      font-size:.8rem;font-weight:600;color:var(--blue);
       transition:gap var(--dur) var(--ease);
     }
     .shop-link:hover{gap:12px}
@@ -306,7 +306,7 @@
       cursor:pointer;transition:all var(--dur) var(--ease);
     }
     .filter-btn:hover,.filter-btn.active{
-      background:var(--red);color:#fff;border-color:var(--red);
+      background:var(--blue);color:#fff;border-color:var(--blue);
     }
 
     /* Product Grid */
@@ -329,12 +329,12 @@
 
     .prod-badge{
       position:absolute;top:12px;left:12px;
-      background:var(--red);color:#fff;
+      background:var(--blue);color:#fff;
       font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
       padding:4px 10px;border-radius:var(--r-full);z-index:1;
     }
     .prod-badge.novo{background:var(--black)}
-    .prod-badge.destaque{background:var(--red-deeper)}
+    .prod-badge.destaque{background:var(--blue-deeper)}
 
     .prod-hover{
       position:absolute;inset:0;
@@ -347,10 +347,10 @@
     .prod-hover .btn{width:100%;max-width:220px}
 
     .prod-body{padding:16px 18px 20px}
-    .prod-cat{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+    .prod-cat{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:5px}
     .prod-name{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--black);line-height:1.25;margin-bottom:8px}
     .prod-price{font-size:.85rem;font-weight:600;color:var(--gray-mid)}
-    .prod-price strong{color:var(--red);font-size:1rem}
+    .prod-price strong{color:var(--blue);font-size:1rem}
     .prod-footer{display:flex;gap:8px;margin-top:14px}
     .prod-footer .btn{flex:1;height:38px;font-size:.75rem;padding:0 10px}
 
@@ -392,7 +392,7 @@
       background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 100%);
     }
     .ec-tag{
-      display:inline-block;background:var(--red);color:#fff;
+      display:inline-block;background:var(--blue);color:#fff;
       font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
       padding:3px 9px;border-radius:var(--r-full);margin-bottom:6px;
     }
@@ -408,7 +408,7 @@
       overflow:hidden;min-height:340px;
     }
     .promo-content{
-      background:var(--red);
+      background:var(--blue);
       display:flex;flex-direction:column;justify-content:center;
       padding:56px 48px;
     }
@@ -438,7 +438,7 @@
     .ig-cell:hover img{transform:scale(1.09)}
     .ig-hover{
       position:absolute;inset:0;
-      background:rgba(236,0,0,.55);
+      background:rgba(0,87,217,.55);
       display:flex;align-items:center;justify-content:center;
       color:#fff;font-size:1.5rem;
       opacity:0;transition:opacity var(--dur) var(--ease);
@@ -460,7 +460,7 @@
       flex-shrink:0;width:320px;scroll-snap-align:start;
       background:var(--gray-100);border-radius:var(--r-lg);padding:28px;
     }
-    .review-stars{color:var(--red);font-size:.8rem;letter-spacing:3px;margin-bottom:14px}
+    .review-stars{color:var(--blue);font-size:.8rem;letter-spacing:3px;margin-bottom:14px}
     .review-text{
       font-family:var(--font-display);font-size:1rem;font-style:italic;
       line-height:1.75;color:var(--gray-dark);margin-bottom:20px;
@@ -484,7 +484,7 @@
       width:44px;height:44px;flex-shrink:0;background:#fff;
       border:1px solid var(--border);border-radius:var(--r-md);
       display:flex;align-items:center;justify-content:center;
-      color:var(--red);font-size:.95rem;
+      color:var(--blue);font-size:.95rem;
     }
     .contact-lbl{font-size:.68rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-soft);display:block;margin-bottom:1px}
     .contact-val{font-size:.92rem;font-weight:600;color:var(--black)}
@@ -507,7 +507,7 @@
     /* ══════════════════════════════════════════════
        FOOTER
     ══════════════════════════════════════════════ */
-    .footer{background:var(--red);color:rgba(255,255,255,.82);padding:64px 0 28px}
+    .footer{background:var(--blue);color:rgba(255,255,255,.82);padding:64px 0 28px}
     .footer-grid{
       display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
       padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.22);
@@ -526,7 +526,7 @@
       display:flex;align-items:center;justify-content:center;
       color:#fff;font-size:.85rem;transition:all var(--dur) var(--ease);
     }
-    .f-social:hover{background:#fff;border-color:#fff;color:var(--red)}
+    .f-social:hover{background:#fff;border-color:#fff;color:var(--blue)}
 
     .footer-col h5{
       font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
@@ -673,7 +673,7 @@
 <div class="mob-menu" id="mobMenu">
   <div class="mob-head">
     <a href="#inicio" class="nav-logo" onclick="closeMenu()">
-      <img src="img/logo.jpg" alt="Moda Quente" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--red)" />
+      <img src="img/logo.jpg" alt="Moda Quente" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--blue)" />
       <span class="logo-name">Moda Quente</span>
     </a>
     <div class="mob-close" onclick="closeMenu()"><i class="fas fa-times"></i></div>
@@ -702,7 +702,7 @@
       Há 30 anos proporcionando moda de qualidade para a mulher brasileira. Peças exclusivas em Reriutaba e Guaraciaba — e para todo o Brasil.
     </p>
     <div class="hero-actions">
-      <a href="#loja" class="btn btn-red btn-lg"><i class="fas fa-store"></i> Ver Loja</a>
+      <a href="#loja" class="btn btn-blue btn-lg"><i class="fas fa-store"></i> Ver Loja</a>
       <a href="https://wa.me/5588999712510?text=Oi! Quero conhecer as peças da Moda Quente 🔥" target="_blank" class="btn btn-outline-black btn-lg">
         <i class="fab fa-whatsapp"></i> Falar Conosco
       </a>
@@ -803,7 +803,7 @@
           <div class="prod-name">Vestido Feminino</div>
           <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
           <div class="prod-footer">
-            <a href="https://wa.me/5588999712510?text=Olá! Vi esse vestido no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse vestido no site e quero saber o preço 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
             <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
           </div>
         </div>
@@ -824,7 +824,7 @@
           <div class="prod-name">Conjunto Elegante</div>
           <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
           <div class="prod-footer">
-            <a href="https://wa.me/5588999712510?text=Olá! Vi esse conjunto no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse conjunto no site e quero saber o preço 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
             <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
           </div>
         </div>
@@ -844,7 +844,7 @@
           <div class="prod-name">Look do Dia</div>
           <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
           <div class="prod-footer">
-            <a href="https://wa.me/5588999712510?text=Olá! Vi esse look no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse look no site e quero saber o preço 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
             <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
           </div>
         </div>
@@ -865,7 +865,7 @@
           <div class="prod-name">Peça Social Exclusiva</div>
           <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
           <div class="prod-footer">
-            <a href="https://wa.me/5588999712510?text=Olá! Vi essa peça social no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://wa.me/5588999712510?text=Olá! Vi essa peça social no site e quero saber o preço 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
             <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
           </div>
         </div>
@@ -885,7 +885,7 @@
           <div class="prod-name">Blusa Tendência</div>
           <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
           <div class="prod-footer">
-            <a href="https://wa.me/5588999712510?text=Olá! Vi essa blusa no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://wa.me/5588999712510?text=Olá! Vi essa blusa no site e quero saber o preço 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
             <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
           </div>
         </div>
@@ -906,7 +906,7 @@
           <div class="prod-name">Vestido Exclusivo</div>
           <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
           <div class="prod-footer">
-            <a href="https://wa.me/5588999712510?text=Olá! Vi esse vestido exclusivo no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse vestido exclusivo no site e quero saber o preço 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
             <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
           </div>
         </div>
@@ -926,7 +926,7 @@
           <div class="prod-name">Conjunto Premium</div>
           <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
           <div class="prod-footer">
-            <a href="https://wa.me/5588999712510?text=Olá! Vi esse conjunto no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://wa.me/5588999712510?text=Olá! Vi esse conjunto no site e quero saber o preço 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
             <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
           </div>
         </div>
@@ -947,7 +947,7 @@
           <div class="prod-name">Moda do Dia a Dia</div>
           <div class="prod-price">Consulte via <strong>WhatsApp</strong></div>
           <div class="prod-footer">
-            <a href="https://wa.me/5588999712510?text=Olá! Vi essa peça casual no site e quero saber o preço 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
+            <a href="https://wa.me/5588999712510?text=Olá! Vi essa peça casual no site e quero saber o preço 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Pedir</a>
             <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-black btn-sm">Ver mais</a>
           </div>
         </div>
@@ -982,7 +982,7 @@
         <div class="ec-overlay"><div class="ec-content">
           <div class="ec-name" style="color:#fff;font-size:1.2rem">Look Exclusivo</div>
           <div class="ec-actions">
-            <a href="https://wa.me/5588999712510?text=Vi esse look e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+            <a href="https://wa.me/5588999712510?text=Vi esse look e quero saber mais! 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
             <a href="https://www.instagram.com/moda_quente/" target="_blank" class="btn btn-outline-white btn-sm">Ver no Insta</a>
           </div>
         </div></div>
@@ -993,7 +993,7 @@
         <div class="ec-overlay"><div class="ec-content">
           <div class="ec-name" style="color:#fff;font-size:1.2rem">Peça Tendência</div>
           <div class="ec-actions">
-            <a href="https://wa.me/5588999712510?text=Vi essa peça e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+            <a href="https://wa.me/5588999712510?text=Vi essa peça e quero saber mais! 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
           </div>
         </div></div>
       </div>
@@ -1003,7 +1003,7 @@
         <div class="ec-overlay"><div class="ec-content">
           <div class="ec-name" style="color:#fff;font-size:1.2rem">Estilo Exclusivo</div>
           <div class="ec-actions">
-            <a href="https://wa.me/5588999712510?text=Vi esse look exclusivo e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+            <a href="https://wa.me/5588999712510?text=Vi esse look exclusivo e quero saber mais! 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
           </div>
         </div></div>
       </div>
@@ -1013,7 +1013,7 @@
         <div class="ec-overlay"><div class="ec-content">
           <div class="ec-name" style="color:#fff;font-size:1.2rem">Moda Feminina</div>
           <div class="ec-actions">
-            <a href="https://wa.me/5588999712510?text=Vi essa peça e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+            <a href="https://wa.me/5588999712510?text=Vi essa peça e quero saber mais! 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
           </div>
         </div></div>
       </div>
@@ -1023,7 +1023,7 @@
         <div class="ec-overlay"><div class="ec-content">
           <div class="ec-name" style="color:#fff;font-size:1.2rem">Coleção 2025</div>
           <div class="ec-actions">
-            <a href="https://wa.me/5588999712510?text=Vi essa peça da coleção 2025 e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+            <a href="https://wa.me/5588999712510?text=Vi essa peça da coleção 2025 e quero saber mais! 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
           </div>
         </div></div>
       </div>
@@ -1033,7 +1033,7 @@
         <div class="ec-overlay"><div class="ec-content">
           <div class="ec-name" style="color:#fff;font-size:1.2rem">Look Especial</div>
           <div class="ec-actions">
-            <a href="https://wa.me/5588999712510?text=Vi esse look especial e quero saber mais! 👗" target="_blank" class="btn btn-red btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
+            <a href="https://wa.me/5588999712510?text=Vi esse look especial e quero saber mais! 👗" target="_blank" class="btn btn-blue btn-sm"><i class="fab fa-whatsapp"></i> Quero!</a>
           </div>
         </div></div>
       </div>
@@ -1123,7 +1123,7 @@
     <div class="contact-grid">
       <div class="contact-left" data-a>
         <div class="eyebrow">Fale Conosco</div>
-        <h2 class="display-md">Sua satisfação é<br><em style="color:var(--red)">nossa prioridade</em></h2>
+        <h2 class="display-md">Sua satisfação é<br><em style="color:var(--blue)">nossa prioridade</em></h2>
         <p class="lead">Tire dúvidas sobre peças, tamanhos, pagamento ou entrega. Estamos aqui há 30 anos para atender você com todo carinho.</p>
         <div class="contact-rows">
           <div class="contact-row"><div class="contact-icon"><i class="fab fa-instagram"></i></div><div><span class="contact-lbl">Instagram</span><span class="contact-val">@moda_quente</span></div></div>
@@ -1231,7 +1231,7 @@
   new IntersectionObserver(entries => {
     entries.forEach(e => {
       if(e.isIntersecting) navLinks.forEach(l => {
-        l.style.color = l.getAttribute('href') === '#'+e.target.id ? 'var(--red)' : '';
+        l.style.color = l.getAttribute('href') === '#'+e.target.id ? 'var(--blue)' : '';
       });
     });
   }, {threshold:.45}).forEach ? null : void 0;
@@ -1239,7 +1239,7 @@
   window.addEventListener('scroll', () => {
     let cur = '';
     sections.forEach(s => { if(scrollY >= s.offsetTop - 120) cur = s.id; });
-    navLinks.forEach(l => l.style.color = l.getAttribute('href')==='#'+cur ? 'var(--red)' : '');
+    navLinks.forEach(l => l.style.color = l.getAttribute('href')==='#'+cur ? 'var(--blue)' : '');
   }, {passive:true});
 
   // Product category filter
