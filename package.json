@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node dev-server.js",
-    "build": "node --check dev-server.js",
+    "build": "mkdir -p public && cp index.html public/ && cp -r img public/",
     "lint": "node --check dev-server.js",
     "typecheck": "node --check dev-server.js",
     "test": "node --check dev-server.js"
